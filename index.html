@@ -24,7 +24,7 @@
   --gold-soft:#C9BC8C;
   --orange:#E2571B;
   --ink:#22352B;
-  --ink-soft:#5C6B60;
+  --ink-soft:#526055;
   --white:#FBFAF4;
   --radius:14px;
   --shadow:0 10px 30px rgba(20,35,26,.14);
@@ -85,7 +85,7 @@ a{color:inherit}
 .hero p.sub{font-style:italic;color:var(--sage);font-size:clamp(1.05rem,2.6vw,1.45rem);margin-top:1rem;max-width:34ch}
 .hero .cta{
   margin-top:2.6rem;display:inline-flex;align-items:center;gap:.7rem;
-  background:var(--orange);color:#fff;text-decoration:none;font-weight:600;
+  background:#ad3d10;color:#fff;text-decoration:none;font-weight:600;
   padding:.95rem 1.7rem;border-radius:999px;font-size:1.05rem;
   box-shadow:0 8px 24px rgba(226,87,27,.4);transition:transform .2s,box-shadow .2s;
 }
@@ -94,12 +94,12 @@ a{color:inherit}
 .hero .scrollhint{position:absolute;bottom:1.6rem;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:rgba(237,235,224,.7)}
 
 /* ---------- Sections ---------- */
-.section{padding:4.5rem 1.4rem}
+.section{padding:4.5rem 1.4rem;background:var(--cream)}
 .section .inner{max-width:var(--maxw);margin:0 auto}
 .section.dark{background:var(--green-deep);color:var(--cream)}
 .section.dark h2{color:var(--white)}
 .eyebrow{
-  font-family:'Playfair Display',serif;font-weight:700;color:var(--gold);
+  font-family:'Playfair Display',serif;font-weight:700;color:#685723;
   font-size:1rem;letter-spacing:3px;
 }
 .section.dark .eyebrow{color:var(--sage)}
@@ -119,12 +119,12 @@ p.lede{font-style:italic;color:var(--ink-soft);font-size:1.08rem;max-width:62ch;
 .section.dark .feature h3{color:var(--sage)}
 .feature p{color:var(--ink-soft);font-size:.98rem}
 .section.dark .feature p{color:rgba(237,235,224,.8)}
-.badge{
+.badge,.section.dark .card .badge{
   display:inline-block;font-family:'Source Serif 4',serif;font-style:italic;font-size:.78rem;
-  background:rgba(226,87,27,.12);color:var(--orange);border:1px solid rgba(226,87,27,.35);
+  background:#f7e5d7;color:#9e3b17;border:1px solid rgba(226,87,27,.35);
   padding:.1rem .55rem;border-radius:999px;vertical-align:middle;margin-left:.4rem;
 }
-.section.dark .badge{background:rgba(195,205,155,.14);color:var(--sage);border-color:rgba(195,205,155,.4)}
+.dark-card .badge,.section.dark .badge{background:#354537;color:var(--sage);border-color:rgba(195,205,155,.4)}
 
 /* phone frame */
 .phone{
@@ -225,10 +225,6 @@ p.lede{font-style:italic;color:var(--ink-soft);font-size:1.08rem;max-width:62ch;
 .cover p{font-style:italic;color:var(--sage);font-size:1.1rem}
 
 /* reveal on scroll */
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
-
 /* CTA / footer */
 .finale{
   text-align:center;color:var(--white);padding:7rem 1.4rem;
@@ -244,7 +240,9 @@ p.lede{font-style:italic;color:var(--ink-soft);font-size:1.08rem;max-width:62ch;
 }
 .store-badges a:hover{transform:translateY(-2px)}
 footer{background:#14251C;color:rgba(237,235,224,.7);text-align:center;padding:1.6rem;font-size:.9rem}
-footer a{color:var(--sage);text-decoration:none}
+footer a{color:var(--sage);text-underline-offset:.2em}
+.skip-link{position:fixed;top:.7rem;left:.7rem;z-index:200;background:var(--white);color:var(--green-deep);padding:.65rem 1rem;transform:translateY(calc(-100% - 1rem))}
+.skip-link:focus{transform:none}
 
 .top-btn{
   position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:90;
@@ -407,6 +405,7 @@ img{height:auto}
 </style>
 <meta content="#1C3327" name="theme-color"/><meta content="light" name="color-scheme"/><meta content="telephone=no" name="format-detection"/></head>
 <body>
+<a class="skip-link" href="#guidens-innehall">Till innehållet</a>
 <nav aria-label="Huvudmeny" class="nav">
 <div class="nav-inner">
 <a class="wordmark" href="#top">We<span>:</span>Hunt</a>
@@ -459,6 +458,7 @@ img{height:auto}
 <p class="search-help">Tryck <kbd>Esc</kbd> för att stänga. Du kan även öppna sökningen med <kbd>/</kbd>.</p>
 </div>
 </dialog>
+<main id="guidens-innehall" tabindex="-1">
 <header class="hero" id="top">
 <h1>We<span class="colon">:</span>Hunt</h1>
 <p class="sub">En guide för jaktlag, hundförare och jaktledare</p>
@@ -925,9 +925,10 @@ img{height:auto}
 <p>Ladda ner WeHunt kostnadsfritt och kom igång idag.</p>
 <div class="store-badges">
 <a href="https://play.google.com/store/search?q=wehunt" rel="noopener" target="_blank">▶ Get it on Google Play</a>
-<a href="https://apps.apple.com/se/app/wehunt" rel="noopener" target="_blank"> Download on the App Store</a>
+<a href="https://apps.apple.com/se/app/wehunt-jakt-kartor-hund/id1156096326" rel="noopener" target="_blank"> Download on the App Store</a>
 </div>
 </section>
+</main>
 <footer>
   We<span style="color:var(--sage)">:</span>Hunt användarguide · <a href="https://wehunt.app" rel="noopener" target="_blank">wehunt.app</a>
 </footer>
@@ -993,22 +994,6 @@ img{height:auto}
       });
     });
   });
-
-  /* Reveal on scroll, with fallback */
-  var revealEls=doc.querySelectorAll(".reveal");
-  if("IntersectionObserver" in window&&!reduceMotion){
-    var revealObserver=new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(entry.isIntersecting){
-          entry.target.classList.add("in");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },{threshold:.1,rootMargin:"40px 0px"});
-    revealEls.forEach(function(el){revealObserver.observe(el);});
-  }else{
-    revealEls.forEach(function(el){el.classList.add("in");});
-  }
 
   /* Reading progress and back-to-top */
   var prog=doc.getElementById("progress");
